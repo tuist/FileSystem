@@ -1521,6 +1521,55 @@ private struct TestError: Error, Equatable {}
             }
         }
 
+        func test_glob_returns_a_path_matching_several_include_patterns_once() async throws {
+            try await subject.runInTemporaryDirectory(prefix: "FileSystem") { temporaryDirectory in
+                // Given
+                let topLevelHeader = temporaryDirectory.appending(component: "top.h")
+                let nestedHeader = temporaryDirectory.appending(components: "nested", "nested.hpp")
+                try await subject.makeDirectory(at: nestedHeader.parentDirectory)
+                try await subject.touch(topLevelHeader)
+                try await subject.touch(nestedHeader)
+
+                // When
+                let got = try await subject.glob(
+                    directory: temporaryDirectory,
+                    include: ["**/*.{h,hpp}", "*.h"]
+                )
+                .collect()
+                .sorted()
+
+                // Then
+                XCTAssertEqual(got, [nestedHeader, topLevelHeader])
+            }
+        }
+
+        #if !os(Windows)
+            func test_glob_without_path_wildcards_does_not_descend_below_the_depth_the_pattern_can_match() async throws {
+                try await subject.runInTemporaryDirectory(prefix: "FileSystem") { temporaryDirectory in
+                    // Given
+                    let framework = temporaryDirectory.appending(components: "ios-arm64", "Framework.framework")
+                    let nestedFramework = framework.appending(components: "Frameworks", "Nested.framework")
+                    let unreadableHeaders = framework.appending(components: "Headers", "Unreadable")
+                    try await subject.makeDirectory(at: nestedFramework)
+                    try await subject.makeDirectory(at: unreadableHeaders)
+                    try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: unreadableHeaders.pathString)
+                    defer {
+                        try? FileManager.default.setAttributes(
+                            [.posixPermissions: 0o755],
+                            ofItemAtPath: unreadableHeaders.pathString
+                        )
+                    }
+
+                    // When
+                    let got = try await subject.glob(directory: temporaryDirectory, include: ["*/*.framework"])
+                        .collect()
+
+                    // Then
+                    XCTAssertEqual(got, [framework])
+                }
+            }
+        #endif
+
         func test_remove_file() async throws {
             try await subject.runInTemporaryDirectory(prefix: "FileSystem") { temporaryDirectory in
                 // Given
