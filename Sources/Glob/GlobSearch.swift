@@ -178,6 +178,8 @@ private func searchRoot(for include: Pattern, in baseURL: URL) -> SearchRoot {
     }
 }
 
+// The search reads these through key paths, which `redundantFileprivate` doesn't count as uses.
+// swiftformat:disable redundantFileprivate
 extension Pattern {
     /// Whether the descendents of a directory that doesn't match the pattern can't match it either.
     ///
@@ -225,6 +227,8 @@ extension Pattern {
         return depth
     }
 }
+
+// swiftformat:enable redundantFileprivate
 
 extension String {
     /// The number of components of a relative path without a trailing slash.
