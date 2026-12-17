@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.19.4] - 2026-12-17
+### Details
+#### <!-- 4 -->⚡ Performance
+- Walk each search root once and stop at the depth a pattern can match by @ampagent
+
+## New Contributors
+* @ampagent made their first contribution
 ## [0.19.3] - 2026-09-22
 ### Details
 #### <!-- 7 -->⚙️ Miscellaneous Tasks
@@ -297,6 +304,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## New Contributors
 * @pepicrft made their first contribution in [#17](https://github.com/tuist/FileSystem/pull/17)
 * @renovate[bot] made their first contribution in [#16](https://github.com/tuist/FileSystem/pull/16)
+[0.19.4]: https://github.com/tuist/FileSystem/compare/0.19.3..0.19.4
 [0.19.3]: https://github.com/tuist/FileSystem/compare/0.19.2..0.19.3
 [0.19.2]: https://github.com/tuist/FileSystem/compare/0.19.1..0.19.2
 [0.19.1]: https://github.com/tuist/FileSystem/compare/0.19.0..0.19.1
